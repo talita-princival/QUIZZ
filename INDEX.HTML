@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz da Amizade</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    background:#fff;
+    width:700px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+h1{
+    text-align:center;
+    color:#0077cc;
+}
+
+#pergunta{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+button{
+    display:block;
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    background:#0077cc;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+#resultado{
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Quiz da Amizade</h1>
+
+<div id="quiz">
+
+<p id="pergunta"></p>
+
+<div id="respostas"></div>
+
+</div>
+
+<p id="resultado"></p>
+
+</div>
+
+<script>
+
+const perguntas = [
+
+{
+pergunta:"1. O que significa ser um bom amigo?",
+respostas:["Ajudar apenas quando convém","Estar presente nos momentos bons e difíceis","Ignorar problemas","Pensar apenas em si"],
+correta:1
+},
+
+{
+pergunta:"2. Qual atitude fortalece uma amizade?",
+respostas:["Mentir","Respeitar","Trair","Julgar"],
+correta:1
+},
+
+{
+pergunta:"3. A confiança em uma amizade é construída com:",
+respostas:["Mentiras","Respeito e sinceridade","Segredos falsos","Competição"],
+correta:1
+},
+
+{
+pergunta:"4. Um verdadeiro amigo deve:",
+respostas:["Incentivar coisas erradas","Ouvir e apoiar","Espalhar boatos","Ser interesseiro"],
+correta:1
+},
+
+{
+pergunta:"5. A amizade é baseada principalmente em:",
+respostas:["Dinheiro","Respeito","Popularidade","Fama"],
+correta:1
+},
+
+{
+pergunta:"6. Quando um amigo erra, o ideal é:",
+respostas:["Abandoná-lo","Conversar com respeito","Humilhar","Ignorar"],
+correta:1
+},
+
+{
+pergunta:"7. O que demonstra lealdade?",
+respostas:["Traição","Cumprir promessas","Mentir","Enganar"],
+correta:1
+},
+
+{
+pergunta:"8. Amigos verdadeiros compartilham:",
+respostas:["Inveja","Confiança","Ódio","Falsidade"],
+correta:1
+},
+
+{
+pergunta:"9. O respeito na amizade significa:",
+respostas:["Aceitar diferenças","Mandar no outro","Criticar sempre","Competir"],
+correta:0
+},
+
+{
+pergunta:"10. Uma boa amizade ajuda a:",
+respostas:["Crescer como pessoa","Criar conflitos","Espalhar fofocas","Isolar pessoas"],
+correta:0
+},
+
+{
+pergunta:"11. A sinceridade é importante porque:",
+respostas:["Constrói confiança","Machuca sempre","Não serve para nada","Acaba amizades"],
+correta:0
+},
+
+{
+pergunta:"12. Um amigo deve comemorar:",
+respostas:["Fracassos","Conquistas do outro","Brigas","Erros"],
+correta:1
+},
+
+{
+pergunta:"13. O diálogo evita:",
+respostas:["Amizades","Mal-entendidos","Respeito","Carinho"],
+correta:1
+},
+
+{
+pergunta:"14. Qual palavra combina mais com amizade?",
+respostas:["União","Inveja","Orgulho","Mentira"],
+correta:0
+},
+
+{
+pergunta:"15. Um amigo de verdade escuta:",
+respostas:["Só quando quer","Com atenção","Nunca","Apenas críticas"],
+correta:1
+},
+
+{
+pergunta:"16. A empatia significa:",
+respostas:["Entender o sentimento do outro","Ignorar emoções","Criticar","Mandar"],
+correta:0
+},
+
+{
+pergunta:"17. Amigos resolvem conflitos com:",
+respostas:["Violência","Conversa","Silêncio eterno","Brigas"],
+correta:1
+},
+
+{
+pergunta:"18. Compartilhar momentos felizes fortalece:",
+respostas:["Inimizades","Amizades","Discussões","Distância"],
+correta:1
+},
+
+{
+pergunta:"19. O perdão pode ajudar a:",
+respostas:["Destruir amizades","Reconstruir amizades","Criar mentiras","Gerar ódio"],
+correta:1
+},
+
+{
+pergunta:"20. A amizade verdadeira tem:",
+respostas:["Interesse","Carinho","Falsidade","Competição"],
+correta:1
+},
+
+{
+pergunta:"21. Um bom amigo incentiva:",
+respostas:["Boas escolhas","Más atitudes","Desrespeito","Mentiras"],
+correta:0
+},
+
+{
+pergunta:"22. A confiança é perdida quando:",
+respostas:["Há sinceridade","Há traição","Há respeito","Há apoio"],
+correta:1
+},
+
+{
+pergunta:"23. Amigos devem celebrar:",
+respostas:["Conquistas uns dos outros","Fracassos","Discussões","Inveja"],
+correta:0
+},
+
+{
+pergunta:"24. Qual atitude demonstra amizade?",
+respostas:["Ajudar","Humilhar","Enganar","Excluir"],
+correta:0
+},
+
+{
+pergunta:"25. A principal base de uma amizade verdadeira é:",
+respostas:["Respeito e confiança","Dinheiro","Popularidade","Competição"],
+correta:0
+}
+
+];
+
+let indice=0;
+let pontos=0;
+
+const pergunta=document.getElementById("pergunta");
+const respostas=document.getElementById("respostas");
+const resultado=document.getElementById("resultado");
+
+function mostrarPergunta(){
+
+respostas.innerHTML="";
+
+pergunta.textContent=perguntas[indice].pergunta;
+
+perguntas[indice].respostas.forEach((resp,i)=>{
+
+const botao=document.createElement("button");
+
+botao.textContent=resp;
+
+botao.onclick=()=>responder(i);
+
+respostas.appendChild(botao);
+
+});
+
+}
+
+function responder(opcao){
+
+    const botoes = document.querySelectorAll("#respostas button");
+
+    // Marca as respostas
+    botoes.forEach((botao, i) => {
+
+        botao.disabled = true;
+
+        if(i === perguntas[indice].correta){
+            botao.style.backgroundColor = "green"; // Resposta verdadeira
+        }else{
+            botao.style.backgroundColor = "red";   // Respostas falsas
+        }
+
+    });
+
+    // Soma ponto se acertou
+    if(opcao === perguntas[indice].correta){
+        pontos++;
+    }
+
+    // Espera 1,5 segundo antes de mudar
+    setTimeout(() => {
+
+        indice++;
+
+        if(indice < perguntas.length){
+
+            mostrarPergunta();
+
+        }else{
+
+            document.getElementById("quiz").style.display = "none";
+
+            resultado.innerHTML = `
+                <h2>Fim do Quiz!</h2>
+                <p>Você acertou <b>${pontos}</b> de <b>${perguntas.length}</b> perguntas.</p>
+            `;
+
+        }
+
+    }, 1500);
+
+}
+
+mostrarPergunta();
+
+</script>
+
+</body>
+</html>
